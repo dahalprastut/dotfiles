@@ -42,8 +42,25 @@ step "Config symlinks"
 mkdir -p "$CONFIG"
 link "$DOTFILES/nvim" "$CONFIG/nvim"
 link "$DOTFILES/tmux" "$CONFIG/tmux"
+link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"        # loads nvm, PATH
+link "$DOTFILES/zsh/.zprofile" "$HOME/.zprofile"  # puts Homebrew on PATH
 
-# 4. tmux plugin manager + plugins
+# 4. nvm + Node LTS
+#    PROFILE=/dev/null stops the nvm installer from editing ~/.zshrc;
+#    the nvm lines are already in zsh/.zshrc.
+step "nvm + Node"
+NVM_VERSION="v0.41.0"
+export NVM_DIR="$HOME/.nvm"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+  curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh" | PROFILE=/dev/null bash
+fi
+set +u  # nvm.sh is not written for `set -u`
+. "$NVM_DIR/nvm.sh"
+nvm install --lts
+nvm alias default 'lts/*'
+set -u
+
+# 5. tmux plugin manager + plugins
 step "tmux plugins"
 TPM="$HOME/.tmux/plugins/tpm"
 if [ ! -d "$TPM" ]; then
@@ -51,7 +68,7 @@ if [ ! -d "$TPM" ]; then
 fi
 "$TPM/bin/install_plugins"
 
-# 5. Neovim plugins (vim.pack installs them on first start)
+# 6. Neovim plugins (vim.pack installs them on first start)
 step "Neovim plugins"
 nvim --headless "+qa" || echo "Open nvim once to finish installing plugins."
 
