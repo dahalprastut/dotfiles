@@ -1,0 +1,10 @@
+# Ghostty config (linked to ~/.config/ghostty by install.sh)
+# Reload while running: Cmd+Shift+,
+# Note: comments must be on their own line, never after a value.
+
+# Let Option act as Alt, so Option+key shortcuts reach tmux and nvim.
+macos-option-as-alt = true
+
+# tmux prefix on Cmd+S: send the same bytes as Alt+S (ESC s), which
+# tmux.conf binds as M-s. On Windows, Alt+S still works with no change.
+keybind = cmd+s=text:\x1bs

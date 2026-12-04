@@ -42,6 +42,7 @@ step "Config symlinks"
 mkdir -p "$CONFIG"
 link "$DOTFILES/nvim" "$CONFIG/nvim"
 link "$DOTFILES/tmux" "$CONFIG/tmux"
+link "$DOTFILES/ghostty" "$CONFIG/ghostty"        # Cmd+S = tmux prefix
 link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"        # loads nvm, PATH
 link "$DOTFILES/zsh/.zprofile" "$HOME/.zprofile"  # puts Homebrew on PATH
 
